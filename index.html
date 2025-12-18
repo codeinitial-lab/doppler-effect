@@ -1,54 +1,16 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <title>AI + 物理：多普勒效应</title>
-</head>
-<body style="font-family: Arial; margin: 40px;">
+# 多普勒效应模拟：救护车示例
 
-<h1>AI + 物理案例：救护车多普勒效应模拟</h1>
-
-<h2>一、与 AI 的互动描述</h2>
-<p>
-本实验使用 Python 作为 AI 辅助工具，对救护车在不同运动状态下产生的多普勒效应进行模拟。
-通过设定救护车和观察者的速度，程序自动计算观察者接收到的频率，并直观展示频率变化，
-从而帮助理解多普勒效应的物理意义。
-</p>
-
-<h2>二、多普勒效应公式</h2>
-<p style="font-size:18px;">
-f' = f × (v + v<sub>o</sub>) / (v − v<sub>s</sub>)
-</p>
-
-<ul>
-<li>f'：接收到的频率</li>
-<li>f：声源频率</li>
-<li>v：声速</li>
-<li>v<sub>o</sub>：观察者速度</li>
-<li>v<sub>s</sub>：声源速度</li>
-</ul>
-
-<h2>三、成果物代码（Python）</h2>
-
-<pre style="background:#f4f4f4; padding:15px;">
-import numpy as np
-
-v = 340
-f = 1000
-vs = 30
-vo = 0
+v = 340        # 声速 (m/s)
+f = 1000       # 声源频率 (Hz)
+vs = 30        # 声源速度 (m/s)
+vo = 0         # 观察者速度 (m/s)
 
 def doppler(f, v, vo, vs):
     return f * (v + vo) / (v - vs)
 
-print("Approaching:", doppler(f, v, vo, vs))
-print("Receding:", doppler(f, v, vo, -vs))
-</pre>
+f_approach = doppler(f, v, vo, vs)
+f_recede = doppler(f, v, vo, -vs)
 
-<p>
-该网页为本次作业的成果物展示页面。
-</p>
-
-</body>
-</html>
-<!-- trigger github pages -->
+print("原始频率:", f, "Hz")
+print("靠近时接收频率:", round(f_approach, 2), "Hz")
+print("远离时接收频率:", round(f_recede, 2), "Hz")
